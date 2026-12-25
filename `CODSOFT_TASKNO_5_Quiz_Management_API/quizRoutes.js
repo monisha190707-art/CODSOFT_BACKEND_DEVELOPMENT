@@ -1,0 +1,13 @@
+const router=require("express").Router();
+const c=require("../controllers/quizController"); const {protect,allowRoles}=require("../middleware/authMiddleware");
+router.use(protect);
+router.get("/",c.listQuizzes);
+router.post("/",allowRoles("admin"),c.createQuiz);
+router.get("/:id/random",c.randomQuiz);
+router.get("/:id",c.getQuiz);
+router.patch("/:id",allowRoles("admin"),c.updateQuiz);
+router.delete("/:id",allowRoles("admin"),c.deleteQuiz);
+router.post("/:id/questions",allowRoles("admin"),c.addQuestion);
+router.patch("/:id/questions/:questionId",allowRoles("admin"),c.updateQuestion);
+router.delete("/:id/questions/:questionId",allowRoles("admin"),c.deleteQuestion);
+module.exports=router;
