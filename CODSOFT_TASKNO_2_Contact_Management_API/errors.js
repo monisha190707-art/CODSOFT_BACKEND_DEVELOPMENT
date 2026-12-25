@@ -1,0 +1,2 @@
+exports.notFound=(req,res)=>res.status(404).json({error:`Route not found: ${req.method} ${req.originalUrl}`});
+exports.handler=(err,req,res,next)=>{if(err?.code==='SQLITE_CONSTRAINT_UNIQUE')return res.status(409).json({error:'A contact with this email or phone already exists.'}); if(err?.name==='ZodError')return res.status(400).json({error:'Validation failed',details:err.issues.map(x=>({field:x.path.join('.'),message:x.message}))}); console.error(err);res.status(500).json({error:'Internal server error.'});};

@@ -1,0 +1,1 @@
+require('dotenv').config();const app=require('./app');app.listen(Number(process.env.PORT)||3000,()=>console.log(`API running on port ${process.env.PORT||3000}`));
